@@ -91,9 +91,14 @@ jobs:
               echo "::error::Refusing to publish unsigned APK: $base"
               exit 1
             fi
-            abi="${base#app-}"
-            abi="${abi%-release.apk}"
-            cp "$apk" "release-assets/Luncher-${tag}-${abi}.apk"
+            if [[ "$base" == "app-release.apk" ]]; then
+              cp "$apk" "release-assets/Luncher-${tag}.apk"
+            else
+              abi="${base#app-}"
+              abi="${abi%-release.apk}"
+              abi="${abi%.apk}"
+              cp "$apk" "release-assets/Luncher-${tag}-${abi}.apk"
+            fi
           done
           ls -lh release-assets/
 

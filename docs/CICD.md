@@ -24,9 +24,9 @@ This repository uses GitHub Actions for continuous integration (CI) and release 
 - **Steps:**
   1. Verifies all required signing secrets are present.
   2. Decodes the release keystore to `app/release.jks` and writes `release.properties` (both gitignored and removed after the build).
-  3. Runs `./gradlew testDebugUnitTest assembleRelease` to produce signed per-ABI split APKs (`armeabi-v7a`, `arm64-v8a`, `x86`, `x86_64`).
-  4. Stages the APKs as `Luncher-<tag>-<abi>.apk` (rejecting any `-unsigned.apk`).
-  5. Creates a GitHub Release for the pushed `v*` tag with auto-generated release notes and uploads all split APKs as release assets.
+  3. Runs `./gradlew testDebugUnitTest assembleRelease` to produce the signed release APK (or per-ABI split APKs if configured).
+  4. Stages the APK as `Luncher-<tag>.apk` (or `Luncher-<tag>-<abi>.apk` for split APKs, rejecting any `-unsigned.apk`).
+  5. Creates a GitHub Release for the pushed `v*` tag with auto-generated release notes and uploads the APK asset(s).
 
 ## Required GitHub Actions Secrets
 
