@@ -68,7 +68,7 @@ jobs:
               f"keyAlias={escape_prop(os.environ['KEY_ALIAS'])}",
               f"keyPassword={escape_prop(os.environ['KEY_PASSWORD'])}",
           ]
-          Path("release.properties").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          Path("key.properties").write_text("\n".join(lines) + "\n", encoding="utf-8")
           PY
 
       - name: Grant execute permission for gradlew
@@ -79,7 +79,7 @@ jobs:
 
       - name: Clean up signing material
         if: always()
-        run: rm -f release.properties app/release.jks
+        run: rm -f key.properties app/release.jks
 
       - name: Stage release APK assets
         run: |
