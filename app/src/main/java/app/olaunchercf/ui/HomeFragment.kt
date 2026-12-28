@@ -218,8 +218,9 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
     }
 
     private fun renderHolidayText(locale: Locale) {
-        val holiday = context?.let { CalendarHolidayHelper.getTodayHoliday(it) }
-            ?: NepaliHolidays.getOfflineHoliday(locale = locale)
+        val ctx = context
+        val holiday = ctx?.let { CalendarHolidayHelper.getTodayHoliday(it) }
+            ?: ctx?.let { NepaliHolidays.getOfflineHoliday(it, locale = locale) }
         if (holiday.isNullOrBlank()) {
             binding.holiday.visibility = View.GONE
         } else {

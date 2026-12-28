@@ -1,0 +1,58 @@
+# Holidays shown under the home screen date.
+# Blank lines and lines starting with # are ignored.
+#
+# Format:
+#   BS:MM-DD      | English name | Nepali name   (repeats every BS year)
+#   AD:MM-DD      | English name | Nepali name   (repeats every AD year)
+#   BS:YYYY-MM-DD | English name | Nepali name   (specific BS date, e.g. lunar festivals)
+#   AD:YYYY-MM-DD | English name | Nepali name   (specific AD date)
+#
+# Year-specific entries (YYYY-MM-DD) override recurring entries (MM-DD).
+
+# Fixed Bikram Sambat (BS) holidays (every year)
+BS:01-01 | Nepali New Year | नयाँ वर्ष
+BS:02-15 | Republic Day | गणतन्त्र दिवस
+BS:06-03 | Constitution Day | संविधान दिवस
+BS:09-27 | Prithvi Jayanti | पृथ्वी जयन्ती
+BS:10-01 | Maghe Sankranti | माघे संक्रान्ति
+BS:11-07 | Democracy Day | प्रजातन्त्र दिवस
+
+# Fixed Gregorian (AD) holidays (every year)
+AD:03-08 | International Women's Day | अन्तर्राष्ट्रिय महिला दिवस
+AD:05-01 | International Labour Day | अन्तर्राष्ट्रिय मजदुर दिवस
+AD:12-25 | Christmas Day | क्रिसमस डे
+
+# Nepal public holidays — 2083 BS (2026–2027 AD)
+# Based on the Nepal Gazette (Ministry of Home Affairs) public holiday notice.
+# Islamic lunar holidays (Eid-ul-Fitr, Bakar Eid) vary by moon sighting.
+BS:2083-01-18 | Labour Day / Buddha Jayanti / Ubhauli | मजदुर दिवस / बुद्ध जयन्ती / उभौली
+BS:2083-05-12 | Raksha Bandhan (Janai Purnima) | जनै पूर्णिमा (रक्षाबन्धन)
+BS:2083-05-13 | Gai Jatra (Kathmandu Valley) | गाईजात्रा (काठमाडौं उपत्यका)
+BS:2083-05-19 | Krishna Janmashtami / Gaura | श्रीकृष्ण जन्माष्टमी / गौरा पर्व
+BS:2083-05-29 | Haritalika Teej (Women) | हरितालिका तीज (महिला)
+BS:2083-06-09 | Indra Jatra (Kathmandu Valley) | इन्द्रजात्रा (काठमाडौं उपत्यका)
+BS:2083-06-18 | Jitiya Parwa (Women) | जितिया पर्व (महिला)
+BS:2083-06-25 | Ghatasthapana | घटस्थापना
+BS:2083-06-31 | Fulpati (Dashain) | फूलपाती (दशैं)
+BS:2083-07-01 | Maha Ashtami (Dashain) | महाअष्टमी (दशैं)
+BS:2083-07-02 | Maha Navami (Dashain) | महानवमी (दशैं)
+BS:2083-07-03 | Vijaya Dashami (Dashain) | विजयादशमी (दशैं)
+BS:2083-07-04 | Ekadashi (Dashain) | एकादशी (दशैं)
+BS:2083-07-05 | Dwadashi (Dashain) | द्वादशी (दशैं)
+BS:2083-07-06 | Kojagrat Purnima (Dashain) | कोजाग्रत पूर्णिमा (दशैं)
+BS:2083-07-22 | Laxmi Puja (Tihar) | लक्ष्मीपूजा (तिहार)
+BS:2083-07-23 | Govardhan Puja (Tihar) | गोवर्द्धन पूजा (तिहार)
+BS:2083-07-24 | Mha Puja (Tihar) | म्ह पूजा (तिहार)
+BS:2083-07-25 | Bhai Tika / Falgunanda Jayanti | भाइटीका / फाल्गुनन्द जयन्ती
+BS:2083-07-26 | Tihar Holiday | तिहार बिदा
+BS:2083-07-29 | Chhath Parwa | छठ पर्व
+BS:2083-08-17 | International Day of Persons with Disabilities | अपाङ्गता दिवस
+BS:2083-09-09 | Udhauli / Yomari Punhi / Dhanya Purnima | उधौली / योमरी पुन्ही / धान्य पूर्णिमा
+BS:2083-09-15 | Tamu Lhosar | तमु ल्होसार
+BS:2083-10-05 | Martyrs' Day | सहिद दिवस
+BS:2083-10-24 | Sonam Lhosar | सोनाम ल्होसार
+BS:2083-11-22 | Maha Shivaratri | महाशिवरात्री
+BS:2083-11-25 | Gyalpo Lhosar | ग्याल्पो ल्होसार
+BS:2083-12-07 | Fagu Purnima / Holi (Hills) | फागु पूर्णिमा / होली (पहाड)
+BS:2083-12-08 | Fagu Purnima / Holi (Terai) | फागु पूर्णिमा / होली (तराई)
+BS:2083-12-23 | Ghode Jatra (Kathmandu Valley) | घोडेजात्रा (काठमाडौं उपत्यका)

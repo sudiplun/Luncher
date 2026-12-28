@@ -1,47 +1,133 @@
 package app.olaunchercf.helper
 
+import android.content.Context
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 
 /**
- * Offline lookup for fixed Nepali Bikram Sambat (BS) and Gregorian (AD) public holidays.
+ * Loads and looks up offline holidays from `app/src/main/assets/holidays.txt`.
  */
 object NepaliHolidays {
 
-    data class Holiday(val en: String, val ne: String) {
+    private const val ASSET_FILE = "holidays.txt"
+
+    data class HolidayEntry(
+        val calendar: String, // "BS" or "AD"
+        val year: Int?,       // null for recurring annual holidays
+        val month: Int,       // 1..12
+        val day: Int,         // 1..32
+        val en: String,
+        val ne: String,
+    ) {
         fun label(locale: Locale = Locale.getDefault()): String {
-            return if (locale.language == "ne") ne else en
+            return if (locale.language == "ne" && ne.isNotBlank()) ne else en
         }
     }
 
-    private val FIXED_BS_HOLIDAYS: Map<Pair<Int, Int>, Holiday> = mapOf(
-        (1 to 1) to Holiday("Nepali New Year", "नयाँ वर्ष"),
-        (2 to 15) to Holiday("Republic Day", "गणतन्त्र दिवस"),
-        (6 to 3) to Holiday("Constitution Day", "संविधान दिवस"),
-        (9 to 27) to Holiday("Prithvi Jayanti", "पृथ्वी जयन्ती"),
-        (10 to 1) to Holiday("Maghe Sankranti", "माघे संक्रान्ति"),
-        (11 to 7) to Holiday("Democracy Day", "प्रजातन्त्र दिवस"),
-    )
+    @Volatile
+    private var cachedEntries: List<HolidayEntry>? = null
 
-    private val FIXED_AD_HOLIDAYS: Map<Pair<Int, Int>, Holiday> = mapOf(
-        (Calendar.MARCH to 8) to Holiday("International Women's Day", "अन्तर्राष्ट्रिय महिला दिवस"),
-        (Calendar.MAY to 1) to Holiday("International Labour Day", "अन्तर्राष्ट्रिय मजदुर दिवस"),
-        (Calendar.DECEMBER to 25) to Holiday("Christmas Day", "क्रिसमस डे"),
-    )
+    fun parse(text: String): List<HolidayEntry> {
+        val entries = mutableListOf<HolidayEntry>()
+        for (rawLine in text.lineSequence()) {
+            val line = rawLine.trim()
+            if (line.isEmpty() || line.startsWith('#')) continue
+
+            val parts = line.split('|').map { it.trim() }
+            if (parts.size < 2) continue
+
+            val key = parts[0]
+            val en = parts[1]
+            val ne = parts.getOrNull(2).orEmpty().ifBlank { en }
+            if (en.isEmpty()) continue
+
+            val colonIndex = key.indexOf(':')
+            if (colonIndex <= 0) continue
+
+            val calendar = key.substring(0, colonIndex).uppercase(Locale.ROOT)
+            if (calendar != "BS" && calendar != "AD") continue
+
+            val dateParts = key.substring(colonIndex + 1).split('-').mapNotNull { it.toIntOrNull() }
+            val entry = when (dateParts.size) {
+                2 -> HolidayEntry(
+                    calendar = calendar,
+                    year = null,
+                    month = dateParts[0],
+                    day = dateParts[1],
+                    en = en,
+                    ne = ne,
+                )
+                3 -> HolidayEntry(
+                    calendar = calendar,
+                    year = dateParts[0],
+                    month = dateParts[1],
+                    day = dateParts[2],
+                    en = en,
+                    ne = ne,
+                )
+                else -> null
+            }
+            if (entry != null && entry.month in 1..12 && entry.day in 1..32) {
+                entries.add(entry)
+            }
+        }
+        return entries
+    }
+
+    fun getEntries(context: Context): List<HolidayEntry> {
+        cachedEntries?.let { return it }
+        val loaded = try {
+            context.assets.open(ASSET_FILE).bufferedReader(Charsets.UTF_8).use { parse(it.readText()) }
+        } catch (_: Exception) {
+            emptyList()
+        }
+        cachedEntries = loaded
+        return loaded
+    }
 
     fun getOfflineHoliday(
+        context: Context,
         date: Date = Date(),
         locale: Locale = Locale.getDefault(),
         timeZone: TimeZone = TimeZone.getDefault(),
     ): String? {
+        return getOfflineHoliday(getEntries(context), date, locale, timeZone)
+    }
+
+    fun getOfflineHoliday(
+        entries: List<HolidayEntry>,
+        date: Date = Date(),
+        locale: Locale = Locale.getDefault(),
+        timeZone: TimeZone = TimeZone.getDefault(),
+    ): String? {
+        if (entries.isEmpty()) return null
+
         val bs = NepaliDate.toBsDate(date, timeZone)
-        if (bs != null) {
-            FIXED_BS_HOLIDAYS[bs.month to bs.day]?.let { return it.label(locale) }
-        }
         val cal = Calendar.getInstance(timeZone).apply { time = date }
-        val adKey = cal.get(Calendar.MONTH) to cal.get(Calendar.DAY_OF_MONTH)
-        return FIXED_AD_HOLIDAYS[adKey]?.label(locale)
+        val adYear = cal.get(Calendar.YEAR)
+        val adMonth = cal.get(Calendar.MONTH) + 1
+        val adDay = cal.get(Calendar.DAY_OF_MONTH)
+
+        val exactBs = bs?.let { b ->
+            entries.firstOrNull { it.calendar == "BS" && it.year == b.year && it.month == b.month && it.day == b.day }
+        }
+        if (exactBs != null) return exactBs.label(locale)
+
+        val exactAd = entries.firstOrNull {
+            it.calendar == "AD" && it.year == adYear && it.month == adMonth && it.day == adDay
+        }
+        if (exactAd != null) return exactAd.label(locale)
+
+        val recurringBs = bs?.let { b ->
+            entries.firstOrNull { it.calendar == "BS" && it.year == null && it.month == b.month && it.day == b.day }
+        }
+        if (recurringBs != null) return recurringBs.label(locale)
+
+        val recurringAd = entries.firstOrNull {
+            it.calendar == "AD" && it.year == null && it.month == adMonth && it.day == adDay
+        }
+        return recurringAd?.label(locale)
     }
 }
