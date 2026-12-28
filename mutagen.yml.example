@@ -1,0 +1,19 @@
+sync:
+  luncher-source:
+    alpha: .
+    beta: your-ssh-alias:~/luncher-dev
+    mode: one-way-safe
+    ignore:
+      paths:
+        - .git
+        - .gradle
+        - .kotlin
+        - build
+        - '**/build'
+        - .idea
+        - mutagen.yml
+        - mutagen.yml.lock
+        - local.properties
+        - release.properties
+        - '*.jks'
+        - google-services.json
