@@ -9,7 +9,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "app.luncher"
+        applicationId "com.sudiplun.luncher"
         minSdkVersion 23
         targetSdkVersion 33
         versionCode 36
@@ -46,7 +46,7 @@ android {
         }
     }
 
-    def releaseFile = rootProject.file("release.properties")
+    def releaseFile = rootProject.file("key.properties")
     def properties = new Properties()
     if (releaseFile.exists()) {
         releaseFile.withInputStream { properties.load(it) }
