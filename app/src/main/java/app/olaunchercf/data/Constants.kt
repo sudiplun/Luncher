@@ -205,22 +205,4 @@ object Constants {
             }
         }
     }
-
-    /** Animation style used when hiding the status bar on the home screen (Android 11+). */
-    enum class StatusBarAnimation: EnumOption {
-        Instant,
-        SlideAndFade,
-        Slide,
-        Fade;
-
-        override fun string(context: Context): String {
-            return when(this) {
-                Instant -> context.getString(R.string.status_bar_anim_instant)
-                SlideAndFade -> context.getString(R.string.status_bar_anim_slide_fade)
-                Slide -> context.getString(R.string.status_bar_anim_slide)
-                Fade -> context.getString(R.string.status_bar_anim_fade)
-            }
-        }
-    }
-
 }

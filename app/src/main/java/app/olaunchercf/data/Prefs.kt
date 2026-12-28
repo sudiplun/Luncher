@@ -23,8 +23,6 @@ private const val HOME_CLICK_AREA = "HOME_CLICK_AREA"
 private const val DRAWER_ALIGNMENT = "DRAWER_ALIGNMENT"
 private const val TIME_ALIGNMENT = "TIME_ALIGNMENT"
 private const val STATUS_BAR = "STATUS_BAR"
-private const val STATUS_BAR_ANIMATION = "STATUS_BAR_ANIMATION"
-private const val STATUS_BAR_ANIMATION_SPEED = "STATUS_BAR_ANIMATION_SPEED"
 private const val SHOW_DATE = "SHOW_DATE"
 private const val DATE_MODE = "DATE_MODE"
 private const val HOME_LOCKED = "HOME_LOCKED"
@@ -179,26 +177,6 @@ class Prefs(val context: Context) {
     var showStatusBar: Boolean
         get() = prefs.getBoolean(STATUS_BAR, false)
         set(value) = prefs.edit().putBoolean(STATUS_BAR, value).apply()
-
-    var statusBarAnimation: Constants.StatusBarAnimation
-        get() = try {
-            Constants.StatusBarAnimation.valueOf(
-                prefs.getString(STATUS_BAR_ANIMATION, Constants.StatusBarAnimation.SlideAndFade.name).toString()
-            )
-        } catch (_: Exception) {
-            Constants.StatusBarAnimation.SlideAndFade
-        }
-        set(value) = prefs.edit().putString(STATUS_BAR_ANIMATION, value.name).apply()
-
-    var statusBarAnimationSpeed: Constants.StatusBarAnimationSpeed
-        get() = try {
-            Constants.StatusBarAnimationSpeed.valueOf(
-                prefs.getString(STATUS_BAR_ANIMATION_SPEED, Constants.StatusBarAnimationSpeed.Normal.name).toString()
-            )
-        } catch (_: Exception) {
-            Constants.StatusBarAnimationSpeed.Normal
-        }
-        set(value) = prefs.edit().putString(STATUS_BAR_ANIMATION_SPEED, value.name).apply()
 
     var showTime: Boolean
         get() = prefs.getBoolean(SHOW_TIME, true)

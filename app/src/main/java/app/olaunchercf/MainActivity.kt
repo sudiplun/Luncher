@@ -18,9 +18,7 @@ import app.olaunchercf.data.Constants
 import app.olaunchercf.data.Constants.value
 import app.olaunchercf.data.Prefs
 import app.olaunchercf.databinding.ActivityMainBinding
-import app.olaunchercf.helper.hideStatusBar
 import app.olaunchercf.helper.isTablet
-import app.olaunchercf.helper.showStatusBar
 import app.olaunchercf.helper.showToastLong
 import app.olaunchercf.ui.AppDrawerFragment
 import app.olaunchercf.ui.HomeFragment
@@ -81,21 +79,6 @@ class MainActivity : FragmentActivity() {
         setupOrientation()
 
         window.addFlags(FLAG_LAYOUT_NO_LIMITS)
-        applyStatusBarVisibility(animate = false)
-    }
-
-    override fun onResume() {
-        super.onResume()
-        applyStatusBarVisibility(animate = true)
-    }
-
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) applyStatusBarVisibility(animate = true)
-    }
-
-    private fun applyStatusBarVisibility(animate: Boolean) {
-        if (prefs.showStatusBar) showStatusBar(this) else hideStatusBar(this, animate = animate)
     }
 
     @Suppress("DEPRECATION")

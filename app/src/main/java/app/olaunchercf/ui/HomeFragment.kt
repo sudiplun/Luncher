@@ -89,7 +89,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
     override fun onStart() {
         super.onStart()
         isStarted = true
-        if (prefs.showStatusBar) showStatusBar(requireActivity()) else hideStatusBar(requireActivity(), animate = true)
+        if (prefs.showStatusBar) showStatusBar(requireActivity()) else hideStatusBar(requireActivity())
 
         binding.clock.textSize = prefs.textSize * 2.5f
         binding.date.textSize = prefs.textSize.toFloat()
