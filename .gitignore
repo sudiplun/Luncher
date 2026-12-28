@@ -17,3 +17,5 @@
 .cxx
 google-services.json
 release.properties
+mutagen.yml
+mutagen.yml.lock
