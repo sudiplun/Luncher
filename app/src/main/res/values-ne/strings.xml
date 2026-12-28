@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Luncher</string>
-    <string name="accessibility_service_name">OlauncherCF Actions Service</string>
+    <string name="accessibility_service_name">Luncher Service</string>
     <string name="app">एप</string>
     <string name="set_as_default_launcher">पूर्वनिर्धारित लन्चरको रूपमा सेट गर्नुहोस्</string>
     <string name="app_text_color">पाठको रङ</string>
@@ -60,7 +60,7 @@
     <string name="light">उज्यालो</string>
     <string name="double_tap_lock_uninstall_message">लक गर्न दोहोरो ट्याप सक्षम छ।
         \n\nनोट: यदि तपाईंले Olauncher मेटाउने निर्णय गर्नुभयो भने पहिले यसलाई बन्द (OFF) गर्नुहोस्।</string>
-    <string name="accessibility_service_description">यो पहुँचयोग्यता सेवाले OlauncherCF लाई स्क्रिन लक गर्ने वा द्रुत सेटिङहरू खोल्ने जस्ता निश्चित कार्यहरू गर्न अनुमति दिन्छ।</string>
+    <string name="accessibility_service_description">यो पहुँचयोग्यता सेवाले Luncher लाई स्क्रिन लक गर्ने वा द्रुत सेटिङहरू खोल्ने जस्ता निश्चित कार्यहरू गर्न अनुमति दिन्छ।</string>
     <string name="open">लिङ्क खोल्नुहोस्</string>
     <string name="copy">प्रतिलिपि गर्नुहोस्</string>
     <string name="close">बन्द गर्नुहोस्</string>
