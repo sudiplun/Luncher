@@ -93,6 +93,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
 
         binding.clock.textSize = prefs.textSize * 2.5f
         binding.date.textSize = prefs.textSize.toFloat()
+        binding.holiday.textSize = (prefs.textSize * 0.75f).coerceAtLeast(12f)
         updateDateDisplay(viewModel.dateMode.value ?: prefs.dateMode)
     }
 
@@ -126,7 +127,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
                     else -> handleOtherAction(action)
                 }
             }
-            R.id.date -> {
+            R.id.date, R.id.holiday -> {
                 when (val action = prefs.clickDateAction) {
                     Action.OpenApp -> openClickDateApp()
                     else -> handleOtherAction(action)
@@ -161,6 +162,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
     private fun initClickListeners() {
         binding.clock.setOnClickListener(this)
         binding.date.setOnClickListener(this)
+        binding.holiday.setOnClickListener(this)
         binding.setDefaultLauncher.setOnClickListener(this)
     }
 
@@ -193,6 +195,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
         dateHandler.removeCallbacks(dateRefreshRunnable)
         if (mode == DateMode.Off) {
             binding.date.visibility = View.GONE
+            binding.holiday.visibility = View.GONE
             return
         }
         binding.date.visibility = View.VISIBLE
@@ -210,6 +213,18 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
             DateMode.AD -> NepaliDate.formatAd(locale = locale)
             DateMode.BS -> NepaliDate.format(locale = locale)
             DateMode.Off -> ""
+        }
+        renderHolidayText(locale)
+    }
+
+    private fun renderHolidayText(locale: Locale) {
+        val holiday = context?.let { CalendarHolidayHelper.getTodayHoliday(it) }
+            ?: NepaliHolidays.getOfflineHoliday(locale = locale)
+        if (holiday.isNullOrBlank()) {
+            binding.holiday.visibility = View.GONE
+        } else {
+            binding.holiday.text = holiday
+            binding.holiday.visibility = View.VISIBLE
         }
     }
 

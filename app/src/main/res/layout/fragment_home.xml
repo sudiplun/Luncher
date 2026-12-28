@@ -43,6 +43,18 @@
             android:paddingHorizontal="2dp"
             android:textSize="@dimen/date_size"
             tools:text="Thu, 10 Mangsir" />
+
+        <TextView
+            android:id="@+id/holiday"
+            style="@style/TextSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingHorizontal="2dp"
+            android:visibility="gone"
+            tools:text="Constitution Day"
+            tools:visibility="visible" />
     </LinearLayout>
 
     <!-- Home apps-->
