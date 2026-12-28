@@ -308,22 +308,107 @@ fun openAccessibilitySettings(context: Context) {
 }
 
 fun showStatusBar(activity: Activity) {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        activity.window.setDecorFitsSystemWindows(false)
         activity.window.insetsController?.show(WindowInsets.Type.statusBars())
-    else
+    } else {
         @Suppress("DEPRECATION", "InlinedApi")
         activity.window.decorView.apply {
             systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
         }
+    }
 }
 
-fun hideStatusBar(activity: Activity) {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-        activity.window.insetsController?.hide(WindowInsets.Type.statusBars())
-    else {
-        @Suppress("DEPRECATION")
+fun hideStatusBar(activity: Activity, animate: Boolean = false) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        activity.window.setDecorFitsSystemWindows(false)
+        val controller = activity.window.insetsController ?: return
+        controller.systemBarsBehavior =
+            android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+
+        val decorView = activity.window.decorView
+        val isVisible = decorView.rootWindowInsets?.isVisible(WindowInsets.Type.statusBars()) ?: true
+        if (!isVisible) return
+
+        val style = Prefs(activity).statusBarAnimation
+        val durationMs = Prefs(activity).statusBarAnimationSpeed.durationMs
+        if (!animate || style == app.olaunchercf.data.Constants.StatusBarAnimation.Instant) {
+            controller.hide(WindowInsets.Type.statusBars())
+            return
+        }
+
+        val interpolator = android.view.animation.DecelerateInterpolator()
+        controller.controlWindowInsetsAnimation(
+            WindowInsets.Type.statusBars(),
+            durationMs,
+            interpolator,
+            null,
+            object : android.view.WindowInsetsAnimationControlListener {
+                private var animator: android.animation.ValueAnimator? = null
+
+                override fun onReady(
+                    animationController: android.view.WindowInsetsAnimationController,
+                    types: Int,
+                ) {
+                    val startTop = animationController.shownStateInsets.top
+                    animator = android.animation.ValueAnimator.ofFloat(0f, 1f).apply {
+                        duration = durationMs
+                        this.interpolator = interpolator
+                        addUpdateListener { anim ->
+                            if (animationController.isCancelled || animationController.isFinished) {
+                                anim.cancel()
+                                return@addUpdateListener
+                            }
+                            val fraction = anim.animatedValue as Float
+                            val top = when (style) {
+                                app.olaunchercf.data.Constants.StatusBarAnimation.Fade -> startTop
+                                else -> (startTop * (1f - fraction)).toInt()
+                            }
+                            val alpha = when (style) {
+                                app.olaunchercf.data.Constants.StatusBarAnimation.Slide -> 1f
+                                else -> 1f - fraction
+                            }
+                            animationController.setInsetsAndAlpha(
+                                android.graphics.Insets.of(0, top, 0, 0),
+                                alpha,
+                                fraction,
+                            )
+                        }
+                        addListener(object : android.animation.AnimatorListenerAdapter() {
+                            override fun onAnimationEnd(animation: android.animation.Animator) {
+                                if (!animationController.isCancelled && !animationController.isFinished) {
+                                    animationController.finish(false)
+                                }
+                            }
+                        })
+                        start()
+                    }
+                }
+
+                override fun onFinished(
+                    animationController: android.view.WindowInsetsAnimationController,
+                ) {
+                    animator?.cancel()
+                    animator = null
+                }
+
+                override fun onCancelled(
+                    animationController: android.view.WindowInsetsAnimationController?,
+                ) {
+                    animator?.cancel()
+                    animator = null
+                }
+            },
+        )
+    } else {
+        @Suppress("DEPRECATION", "InlinedApi")
         activity.window.decorView.apply {
-            systemUiVisibility = View.SYSTEM_UI_FLAG_IMMERSIVE or View.SYSTEM_UI_FLAG_FULLSCREEN
+            systemUiVisibility = (
+                View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    or View.SYSTEM_UI_FLAG_FULLSCREEN
+                    or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+            )
         }
     }
 }

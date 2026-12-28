@@ -50,6 +50,15 @@
     <string name="auto_show_keyboard">Auto show keyboard</string>
     <string name="hide">Hide</string>
     <string name="status_bar">Show status bar</string>
+    <string name="status_bar_animation">Status bar animation</string>
+    <string name="status_bar_anim_instant">Instant</string>
+    <string name="status_bar_anim_slide_fade">Slide &amp; Fade</string>
+    <string name="status_bar_anim_slide">Slide</string>
+    <string name="status_bar_anim_fade">Fade</string>
+    <string name="status_bar_animation_speed">Animation speed</string>
+    <string name="status_bar_speed_fast">Fast (150ms)</string>
+    <string name="status_bar_speed_normal">Normal (260ms)</string>
+    <string name="status_bar_speed_slow">Slow (450ms)</string>
     <string name="rename">Rename</string>
     <string name="show_time">Show time</string>
     <string name="show_date">Show date</string>
