@@ -1,29 +1,40 @@
 package app.olaunchercf.listener
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.view.GestureDetector
 import android.view.GestureDetector.SimpleOnGestureListener
 import android.view.MotionEvent
 import android.view.View
 import android.view.View.OnTouchListener
 import app.olaunchercf.data.Constants
-import java.util.*
-import kotlin.concurrent.schedule
 import kotlin.math.abs
 
-/*
-Swipe, double tap and long press touch listener for a view
-Source: https://www.tutorialspoint.com/how-to-handle-swipe-gestures-in-kotlin
-*/
 
 internal open class OnSwipeTouchListener(c: Context?) : OnTouchListener {
     private var longPressOn = false
     private var doubleTapOn = false
     private val gestureDetector: GestureDetector
+    private val handler = Handler(Looper.getMainLooper())
+    private val doubleClickRunnable = Runnable {
+        if (doubleTapOn) {
+            doubleTapOn = false
+            onDoubleClick()
+        }
+    }
+    private val longPressRunnable = Runnable {
+        if (longPressOn) {
+            longPressOn = false
+            onLongClick()
+        }
+    }
 
     override fun onTouch(view: View, motionEvent: MotionEvent): Boolean {
-        if (motionEvent.action == MotionEvent.ACTION_UP)
+        if (motionEvent.action == MotionEvent.ACTION_UP || motionEvent.action == MotionEvent.ACTION_CANCEL) {
             longPressOn = false
+            handler.removeCallbacks(longPressRunnable)
+        }
         return gestureDetector.onTouchEvent(motionEvent)
     }
 
@@ -38,6 +49,7 @@ internal open class OnSwipeTouchListener(c: Context?) : OnTouchListener {
         override fun onSingleTapUp(e: MotionEvent): Boolean {
             if (doubleTapOn) {
                 doubleTapOn = false
+                handler.removeCallbacks(doubleClickRunnable)
                 onTripleClick()
             }
             return super.onSingleTapUp(e)
@@ -45,20 +57,15 @@ internal open class OnSwipeTouchListener(c: Context?) : OnTouchListener {
 
         override fun onDoubleTap(e: MotionEvent): Boolean {
             doubleTapOn = true
-            Timer().schedule(Constants.TRIPLE_TAP_DELAY_MS.toLong()) {
-                if (doubleTapOn) {
-                    doubleTapOn = false
-                    onDoubleClick()
-                }
-            }
-            return super.onDoubleTap(e)
+            handler.removeCallbacks(doubleClickRunnable)
+            handler.postDelayed(doubleClickRunnable, Constants.TRIPLE_TAP_DELAY_MS.toLong())
+            return true
         }
 
         override fun onLongPress(e: MotionEvent) {
             longPressOn = true
-            Timer().schedule(Constants.LONG_PRESS_DELAY_MS.toLong()) {
-                if (longPressOn) onLongClick()
-            }
+            handler.removeCallbacks(longPressRunnable)
+            handler.postDelayed(longPressRunnable, Constants.LONG_PRESS_DELAY_MS.toLong())
             super.onLongPress(e)
         }
 
